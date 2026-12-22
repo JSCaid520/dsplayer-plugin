@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-18T22:09:26+08:00",
+  "updatedAt": "2026-12-22T15:29:55+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -203,18 +203,18 @@
       "id": "python-win",
       "name": "Python 运行时（Windows）",
       "author": "hjdhnx",
-      "desc": "Python 3.12 运行时（Windows x64 官方 embeddable 发行版 3.12.10 + 预置 pip 与爬虫依赖 requests/lxml/pycryptodome/pyquery/bs4/jsonpath/json5/jinja2/cachetools）：PC 端 hipy/py 源本地执行引擎（常驻 worker 复用移动端同款引擎，init 带缓存），兼作 PyT4 服务、drpys 服务端（PYTHON_PATH）与编程调试通道。插件卡「依赖管理」支持 pip 安装/卸载（走 python -m pip）。",
-      "version": "1.2.2",
+      "desc": "Python 3.12 运行时（Windows x64 官方 embeddable 发行版 3.12.10 + 预置 pip 与爬虫依赖 requests/lxml/pycryptodome/pyquery/bs4/jsonpath/json5/jinja2/cachetools）：PC 端 hipy/py 源本地执行引擎（常驻 worker 复用移动端同款引擎，init 带缓存），兼作 PyT4 服务、drpys 服务端（PYTHON_PATH）与编程调试通道。插件卡「依赖管理」支持 pip 安装/卸载（走 python -m pip）。模拟 /sdcard 需要含该能力的 Windows 本体；仅更新插件不会在现有 v1.3.9 上启用映射。",
+      "version": "1.2.3",
       "type": "import",
-      "size": 27520716,
-      "url": "packages/python-win-1.2.2.zip",
+      "size": 27499597,
+      "url": "packages/python-win-1.2.3.zip",
       "icon": "icons/python.png",
       "tags": [
         "运行时",
         "服务"
       ],
-      "changelog": "v1.2.2：兼容性升级（纯增量，旧写法的 py 源零影响）——注入 FongMi/TVBox 宿主对象 self.net（req/json/map/cached）与 self.local（get/set）：此前依赖这两个对象的三类直播聚合源调用抛 AttributeError 被源自身 except 吞成空数据，表现为「源能加载但首页/分类/详情全空」。另修 t4_api 回填对 __slots__/只读 property 源的装载失败（只降级不阻断）。v1.2.1：引擎同步移动端 1.2.1 性能重构——读方法（home/category/search/detail）绕实例锁并发执行（切分类立即响应）；热路径零锁化（每调用 INFO 日志/实例键 sha256/全局锁×3/O(n) LRU 遍历全部消除）；PC 侧独有优化：worker 源文件三次 stat 探测改 dict 缓存、每请求 stdout 日志静音、Dart 端 HTTP keep-alive 连接复用（此前每调用新建 TCP）。v1.1.2：引擎同步 1.1.6——T3 桩代理地址跨源污染根修。v1.1.1：引擎同步 1.1.5——localProxy 槽文件大载荷直传根修；worker /ping 新增 engine_md5 引擎指纹（插件升级后残留旧 worker 不再被收养复用）。v1.1.0：新增 PC 端 py 源本地执行 worker。v1.0.0：首发。需 DsPlayer 0.9.4+（PC 插件中心 + win32 平台键）。",
-      "md5": "6a4878be4e8fb9a48423e0ff5bb02980",
+      "changelog": "v1.2.3：更新爬虫 worker，配合新版 Windows 本体启用模拟 /sdcard 映射与防误删保护；现有 v1.3.9 没有本体接线，更新插件后仍可运行普通源，但不会启用映射。CPython 与预装依赖不变。v1.2.2：兼容性升级（纯增量，旧写法的 py 源零影响）——注入 FongMi/TVBox 宿主对象 self.net（req/json/map/cached）与 self.local（get/set）：此前依赖这两个对象的三类直播聚合源调用抛 AttributeError 被源自身 except 吞成空数据，表现为「源能加载但首页/分类/详情全空」。另修 t4_api 回填对 __slots__/只读 property 源的装载失败（只降级不阻断）。v1.2.1：引擎同步移动端 1.2.1 性能重构——读方法（home/category/search/detail）绕实例锁并发执行（切分类立即响应）；热路径零锁化（每调用 INFO 日志/实例键 sha256/全局锁×3/O(n) LRU 遍历全部消除）；PC 侧独有优化：worker 源文件三次 stat 探测改 dict 缓存、每请求 stdout 日志静音、Dart 端 HTTP keep-alive 连接复用（此前每调用新建 TCP）。v1.1.2：引擎同步 1.1.6——T3 桩代理地址跨源污染根修。v1.1.1：引擎同步 1.1.5——localProxy 槽文件大载荷直传根修；worker /ping 新增 engine_md5 引擎指纹（插件升级后残留旧 worker 不再被收养复用）。v1.1.0：新增 PC 端 py 源本地执行 worker。v1.0.0：首发。需 DsPlayer 0.9.4+（PC 插件中心 + win32 平台键）。",
+      "md5": "74d321e6a9b967a8ff4d6a383dacb9dc",
       "platforms": [
         "win32"
       ],
@@ -455,7 +455,51 @@
       "id": "fs",
       "name": "FS 播放内核",
       "author": "hjdhnx",
-      "desc": "FSPlayer 播放内核插件（IJK 派生 LGPL-2.1，FFmpeg 8.1，4K/HDR/AV1/BV2C(arm64)/ASS 特效字幕，MediaCodec 硬解零拷贝，Vulkan 优先回退 GLES3）。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件（必须 APK 安装，不支持 zip 导入）。1.0.3 的纯色画面修复需配套包含 Surface 尺寸握手的新宿主；旧宿主保留旧起播路径，不解决纯色问题。",
+      "desc": "FSPlayer 播放内核插件（IJK 派生 LGPL-2.1，FFmpeg 8.1，4K/HDR/AV1/BV2C(arm64)/ASS 特效字幕，MediaCodec 硬解零拷贝，Vulkan 优先回退 GLES3）。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件（必须 APK 安装，不支持 zip 导入）。1.0.4 升级 FSPlayer 1.2.0-beta-1：seek 落在已缓冲范围内直接复用不再清队列重读，拖动更快；arm64 重编保留 bv2C 软解。",
+      "version": "1.0.4",
+      "type": "apk",
+      "size": 12760214,
+      "url": "packages/fs-1.0.4.apk",
+      "icon": "icons/fs.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "c920c6de5bd32f67d81452446377874b",
+      "category": "env",
+      "changelog": "v1.0.4：升级 FSPlayer 1.2.0-beta-1（上游 #116 seek 复用缓冲：seek 目标落在已缓冲 packet 范围内时裁队列复用，不再 avformat_seek_file + 清空重读，缓冲内拖动更快；seek-in-buffer 默认开）。arm64 libfsplayer.so 同源重编并保留 bv2C 软解，Java 层零变化，宿主协议不变（仍需 1.3.7+ 宿主）。v1.0.3：修复 Surface 尺寸协商纯色画面，按视频尺寸重绑 Surface 确认后起播。v1.0.2：真实 stream 下标、音视频时戳同步、Vulkan/GLES 色彩对齐、自定义 HLS 解复用。",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "fs-arm32",
+      "name": "FS 播放内核（32 位设备）",
+      "author": "hjdhnx",
+      "desc": "FSPlayer 播放内核的 32 位（armeabi-v7a）构建。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件必须 APK 安装，不支持 zip 导入。64 位设备请装「FS 播放内核」。1.0.4 与主线同步升级 FSPlayer 1.2.0-beta-1（seek 复用缓冲），无 bv2C 软解。",
+      "version": "1.0.4",
+      "type": "apk",
+      "size": 11440016,
+      "url": "packages/fs-arm32-1.0.4.apk",
+      "icon": "icons/fs.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "c5ed4da71dda10a9ecf6eaa493c0feb3",
+      "category": "env",
+      "changelog": "v1.0.4：与主线同步升级 FSPlayer 1.2.0-beta-1，官方 v7a so 获得 seek 复用缓冲（同主线 #116），仍无 bv2C 软解；宿主协议不变。v1.0.3：与主线同步 Surface 尺寸握手及首帧预载修复。需 DsPlayer 1.3.7+。",
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "minApp": "1.3.7",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "fs-legacy",
+      "name": "FS 播放内核（1.0.3 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "FS 播放内核 1.0.3 回滚备用包，仅在 1.0.4 出问题时供临时回退，不在市场展示。保留原 arm64 安装包，正常请使用 fs 条目。",
       "version": "1.0.3",
       "type": "apk",
       "size": 12759314,
@@ -466,16 +510,18 @@
       ],
       "md5": "096be89742c64b594b3e5dafd0dda8e3",
       "category": "env",
-      "changelog": "v1.0.3：修复 Surface 尺寸协商导致的纯色画面：按视频尺寸重绑 Surface 并确认后起播，无缝预载等真实首帧再就绪，过期回调隔离；必须配套包含 Surface 尺寸握手的新宿主，旧宿主沿用旧起播路径，不解决纯色问题。FSPlayer 1.1.5 与全部 so 保持 1.0.2 原字节，arm64 保留 bv2C 软解。v1.0.2：真实 stream 下标、音视频时戳同步、Vulkan/GLES 色彩对齐、自定义 HLS 解复用。需 DsPlayer 1.3.7+。",
+      "changelog": "v1.0.3：修复 Surface 尺寸协商纯色画面，FSPlayer 1.1.5，arm64 保留 bv2C 软解。需 DsPlayer 1.3.7+。",
       "platforms": [
         "android"
-      ]
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.0.3 arm64 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 fs 1.0.4；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
     },
     {
-      "id": "fs-arm32",
-      "name": "FS 播放内核（32 位设备）",
+      "id": "fs-arm32-legacy",
+      "name": "FS 播放内核（32 位设备，1.0.3 回滚备用）",
       "author": "hjdhnx",
-      "desc": "FSPlayer 播放内核的 32 位（armeabi-v7a）构建。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件必须 APK 安装，不支持 zip 导入。64 位设备请装「FS 播放内核」。1.0.3 的纯色画面修复需配套包含 Surface 尺寸握手的新宿主；旧宿主保留旧起播路径，不解决纯色问题。",
+      "desc": "FS 播放内核 1.0.3 的 32 位（armeabi-v7a）回滚备用包，仅在 1.0.4 出问题时供临时回退，不在市场展示。保留原安装包，无 bv2C 软解，正常请使用 fs-arm32 条目。",
       "version": "1.0.3",
       "type": "apk",
       "size": 11438728,
@@ -486,14 +532,16 @@
       ],
       "md5": "1e2e456195f89dedbaa6cbaa9ae49b28",
       "category": "env",
-      "changelog": "v1.0.3：与主线同步 Surface 尺寸握手及首帧预载修复，必须配套包含该握手的新宿主；旧宿主保留旧起播路径，不解决纯色问题。FSPlayer 1.1.5 的 armeabi-v7a so 与 1.0.2 原字节相同，无 bv2C 软解。需 DsPlayer 1.3.7+。",
+      "changelog": "v1.0.3：Surface 尺寸握手修复（同主线），无 bv2C 软解。需 DsPlayer 1.3.7+。",
       "abis": [
         "armeabi-v7a"
       ],
       "minApp": "1.3.7",
       "platforms": [
         "android"
-      ]
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.0.3 armeabi-v7a 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 fs-arm32 1.0.4；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
     },
     {
       "id": "qjs",
@@ -736,15 +784,15 @@
       "id": "demo-sources",
       "name": "演示源包",
       "author": "hjdhnx",
-      "desc": "本地源码集合包（应用类）：整包按 DsPlayer 目录树解压——源文件落 sdcard/dsplayer/spider/。含 dr2/dr3/hipy/js 四类引擎源（js/ 含 cat 生态源与「牛牛视频」——动态筛选示例源：home 不带静态筛选、分类第 1 页响应下发 filters，进分类后筛选面板即时补齐，需支持该特性的新版本体）、html 八形态 Web 源（bilibili 完整版 / Web源演示教学 / 配置助手——壳内接口配置一键管理（内置常用猫源/接口清单，添加/应用并刷新/删除，需本体新增 ds.profiles 桥）/ 独狼影视聚合——6 站聚合的便携 WebHome 应用 / 歪比巴卜页面增强器 booster——wbbb1.web.json+wbbb1.js 成对分发 / fm 桥自验探针——fm-selftest.html 与 GM 包装层探针 gm-probe.web.json+gm-probe.js 成对 / 五子棋宝典——先手必胜冲四套娃修炼（自包含棋盘 + VCF 出题器，纯前端，浏览器/壳内通用）/ 怀旧游戏——12 站 jar/NES 老游戏站书签导航（友链摸瓜验活收录，点卡片直达））共 26 个文件；独狼源磁力集在安装「磁力播放」插件后推壳整表播放。",
-      "version": "1.2.18",
+      "desc": "本地源码集合包（应用类）：整包按 DsPlayer 目录树解压——源文件落 sdcard/dsplayer/spider/。含 dr2/dr3/hipy/js 四类引擎源（js/ 含 cat 生态源与「牛牛视频」——动态筛选示例源：home 不带静态筛选、分类第 1 页响应下发 filters，进分类后筛选面板即时补齐，需支持该特性的新版本体）、html 八形态 Web 源（bilibili 完整版 / Web源演示教学 / 配置助手——壳内接口配置一键管理（内置常用猫源/接口清单，添加/应用并刷新/删除，需本体新增 ds.profiles 桥）/ 独狼影视聚合——6 站聚合的便携 WebHome 应用 / 歪比巴卜页面增强器 booster——wbbb1.web.json+wbbb1.js 成对分发 / fm 桥自验探针——fm-selftest.html 与 GM 包装层探针 gm-probe.web.json+gm-probe.js 成对 / 五子棋宝典——先手必胜冲四套娃修炼（自包含棋盘 + VCF 出题器，纯前端，浏览器/壳内通用）/ 怀旧游戏——12 站 jar/NES 老游戏站书签导航（友链摸瓜验活收录，点卡片直达））共 29 个文件；hipy/ 新增「sdcard读写探针」；独狼源磁力集在安装「磁力播放」插件后推壳整表播放。",
+      "version": "1.2.19",
       "type": "source",
       "category": "app",
       "subCategory": "resource",
-      "url": "packages/demo-sources-1.2.18.zip",
-      "size": 1313426,
-      "md5": "ff552e5cf4af438fc9b3ddac3334b5e5",
-      "changelog": "1.2.18：新增「快手直播d3」DR3 源（spider/dr3/）——FongMi 新格式实时弹幕示例源：快手直播热门/分区/搜索/详情/多线路播放；play 经 ctx.danmakuUrl 返回弹幕订阅 URL，danmaku(ctx,id,emit) 每 2s POST 拉取 recall 评论区并用 TextDecoder/BigInt/atob（兼容 Uint8Array.fromBase64）解 protobuf CommentFeed 逐条 emit（text/nick/color/size/type，含 ready 握手、失败降级按房间 id 回溯、停止函数清理定时器）；同时演示直播源结构与弹幕订阅完整生命周期；⚠️ 需本体含 drpy3 实时弹幕（danmaku 钩子 + spider:// 订阅）支持的新版本。 1.2.17：新增「dr3能力探针」源（spider/dr3/）——引擎能力实测工具源：分类列《drpy3 源写作指南》章节、条目即函数/对象名，点一下实测 typeof 存在性 + 最小冒烟调用，结果 toast 一行摘要、全量细节打 logcat（搜 [probe]）；含 8·效率基准组（校准式迭代 + 3 轮中位）——新增「长文本编解码往返」用 ~256KB 混合载荷（中文/emoji/ASCII）先校验字符串逐字 + 字节逐字节往返一致、再分编码/解码两段独立计时，并把源包内央视频d3 的 fastBase64 同场对照，回答「哪个 base64 通道最快」；全程零网络依赖，写源怀疑壳子有没有某函数时用它逐个验证。同时与本体 v1.3.x 的「放入 dr3 示例源」种子对齐（种子清单早含本文件、源包此前缺，属漂移）。 1.2.16：配置助手新增「网盘账号」板块——网页快捷配置 Emby / WebDAV / Alist，与实验室「网盘管理」读写同一份数据：账号列表（协议徽标/用户/密码打码/启用态 + 测试·停用·删除）、「推荐网盘」两个实测可用的公开 Emby（emby1.5671234.xyz、emby.fool.im，一键添加即自动连接测试）、手动表单（协议下拉 + 地址/用户/密码/名称）。经新增的 ds.netdisks 桥（list/add/test/toggle/remove 五方法，凭据只写不读——列表只回打码值）驱动，应用后自动同步「网盘」tab。⚠️ 需本体含 ds.netdisks 桥的新版本；旧版本体上该板块降级显示「当前版本不支持」，不影响接口配置主功能。 1.2.15：新增「怀旧游戏」WEB 源——老游戏站书签导航页：收录 12 个 jar/NES 老游戏站（jvgm.cn / java.52emu.cn 两站为主，其余从两站友链顺藤摸瓜逐一验活收录：E简JAVA 档案、J2MECloud 分享站+网盘、Java游戏小站、jvgme、幻蓝小站、怀旧模拟机 NES 在线玩、EKA2L1 塞班模拟在线、老设备导航），按「收藏 / J2ME站 / 模拟器在线玩 / 资料导航」分组，卡片点开直达、单站复制与整表复制地址，手机/PC/深色自适应，改页面内 SITES 常量即可增删书签。1.2.14：新增「牛牛视频」JS 源——动态筛选首个示例源：home 不下发静态筛选，分类第 1 页响应携带 filters（排序/类型/地区/年份/状态五组），进入分类后筛选面板即时出现（需支持「分类筛选动态更新」的新版本体；旧版本体可正常浏览播放，仅无动态面板）。catvod-open 生态源，播放走 getProxy 本地代理通道（m3u8 现签防 403 / 短剧 ClearKey 直出或流式代理解密）。1.2.13：新增「五子棋宝典」WEB 源——纯前端五子棋先手必胜修炼页：程序自动生成「必胜套娃」题目（保证黑棋存在连续冲四杀法链），你执黑每步必须做冲四，白棋被迫唯一应手；走错当场拦下（会算断链与白棋反杀）。含逐步示范、常驻提示、显示冲四点教学模式、落子动画与 PC 悬停预览，手机/PC/深色自适应，无外部依赖双击即玩。1.2.12：配置助手内置接口清单新增「嗷呜」jar 线路（https://9763.kstore.vip/aowu.json）；摸鱼/唐三/嗷呜三条 jar 线路在 1.1.6 + JAR 插件 1.1.0 真机通过（home/detail/play 或加固 payload 启动，具体见本体 v1.1.6 档案）。1.2.11：新增「配置助手」WEB 源——壳内接口配置（profile）可视化一键管理：列出当前配置（启用状态 / 猫源或接口标签 / 上次刷新时间），支持「应用并刷新」「刷新」「删除」；内置 9 条常用在线猫源/接口清单（摸鱼/唐三/嗷呜/牛二/豆儿/潇洒/Y佬/L佬/潇洒开源）一键添加并应用，也可手动填地址；URL 凭据显示打码。依赖本体新增的 ds.profiles 桥（旧版本体打开会提示升级）。1.2.10：独狼聚合源磁力推送放开——壳子装了「磁力播放」插件（fm.magnetReady / ds.env.magnet）时磁力集推壳子详情页整表播放（种子文件列表 / 边下边播），未装回落 fm.pan.play（IDM+）/剪贴板；夸克网盘恒复制链接。1.2.9：新增「独狼影视聚合」WEB 源——独播库/剧下饭/热播/TVB云播/pomo/喜马拉雅 6 站聚合的便携 WebHome 应用（页面自带搜索/详情/选集/听书播放）；配套本体 resolver 双契约（ep 对象 / URL 串入参、裸 URL 返回）后可在壳子详情页整表连播（独播库 HLS 与 TVB 线路真机验收）。pomo 为磁力，点集走下载器/剪贴板。1.2.8：百忙无果d3 详情页标题恒为「还没有收到任」根修——mgtv 改版后 HTML 选择器失效（.vt-txt 无匹配 → 标题抓空 → 兜底把页面模板文案 p:eq(0) 前 6 字当标题）；detail 改全 JSON 接口（episode/list + video/info）取值，不再依赖页面结构。1.2.7：央视频d3 代理播放提速——TS 段 base64 编码改走 qjs_ultra C 层 Uint8Array.toBase64（三级回退 toBase64→Buffer→纯 JS，逐字符一致），每段 370-520ms → 2-10ms，起播约省 1-2s（续播段数越多省得越多）；作为「源内重活先查宿主 C 能力」典型案例。1.2.6：新增 fm 桥自验探针——fm-selftest.html（打开自动跑 28 项 fm/ds API 自检表，结果打 console/logcat；group B 手点导航/播放类）+ gm-probe.web.json/.js（booster 语境 GM 包装层 8 项探针，与自验页同页合一）。配套本体 v0.9.9+ 的 fm 全量兼容（webhtv WebHome 对标：fm.vod/stat/ctrl/device/site/config/history/pan 降级/GM 包装层）。GM 探针源 api 为 Android 绝对路径 /storage/emulated/0/…（桌面端可按需手改）。",
+      "url": "packages/demo-sources-1.2.19.zip",
+      "size": 1315416,
+      "md5": "247fa49a95cc136903cdb3bb0756b091",
+      "changelog": "1.2.19：新增 Python 本地源「sdcard读写探针」。打开「运行探针」后才写入、读回并清理独占样本；不联网、不删除既有文件。旧引擎、未授权或可选目录不存在时显示跳过。 1.2.18：新增「快手直播d3」DR3 源（spider/dr3/）——FongMi 新格式实时弹幕示例源：快手直播热门/分区/搜索/详情/多线路播放；play 经 ctx.danmakuUrl 返回弹幕订阅 URL，danmaku(ctx,id,emit) 每 2s POST 拉取 recall 评论区并用 TextDecoder/BigInt/atob（兼容 Uint8Array.fromBase64）解 protobuf CommentFeed 逐条 emit（text/nick/color/size/type，含 ready 握手、失败降级按房间 id 回溯、停止函数清理定时器）；同时演示直播源结构与弹幕订阅完整生命周期；⚠️ 需本体含 drpy3 实时弹幕（danmaku 钩子 + spider:// 订阅）支持的新版本。 1.2.17：新增「dr3能力探针」源（spider/dr3/）——引擎能力实测工具源：分类列《drpy3 源写作指南》章节、条目即函数/对象名，点一下实测 typeof 存在性 + 最小冒烟调用，结果 toast 一行摘要、全量细节打 logcat（搜 [probe]）；含 8·效率基准组（校准式迭代 + 3 轮中位）——新增「长文本编解码往返」用 ~256KB 混合载荷（中文/emoji/ASCII）先校验字符串逐字 + 字节逐字节往返一致、再分编码/解码两段独立计时，并把源包内央视频d3 的 fastBase64 同场对照，回答「哪个 base64 通道最快」；全程零网络依赖，写源怀疑壳子有没有某函数时用它逐个验证。同时与本体 v1.3.x 的「放入 dr3 示例源」种子对齐（种子清单早含本文件、源包此前缺，属漂移）。 1.2.16：配置助手新增「网盘账号」板块——网页快捷配置 Emby / WebDAV / Alist，与实验室「网盘管理」读写同一份数据：账号列表（协议徽标/用户/密码打码/启用态 + 测试·停用·删除）、「推荐网盘」两个实测可用的公开 Emby（emby1.5671234.xyz、emby.fool.im，一键添加即自动连接测试）、手动表单（协议下拉 + 地址/用户/密码/名称）。经新增的 ds.netdisks 桥（list/add/test/toggle/remove 五方法，凭据只写不读——列表只回打码值）驱动，应用后自动同步「网盘」tab。⚠️ 需本体含 ds.netdisks 桥的新版本；旧版本体上该板块降级显示「当前版本不支持」，不影响接口配置主功能。 1.2.15：新增「怀旧游戏」WEB 源——老游戏站书签导航页：收录 12 个 jar/NES 老游戏站（jvgm.cn / java.52emu.cn 两站为主，其余从两站友链顺藤摸瓜逐一验活收录：E简JAVA 档案、J2MECloud 分享站+网盘、Java游戏小站、jvgme、幻蓝小站、怀旧模拟机 NES 在线玩、EKA2L1 塞班模拟在线、老设备导航），按「收藏 / J2ME站 / 模拟器在线玩 / 资料导航」分组，卡片点开直达、单站复制与整表复制地址，手机/PC/深色自适应，改页面内 SITES 常量即可增删书签。1.2.14：新增「牛牛视频」JS 源——动态筛选首个示例源：home 不下发静态筛选，分类第 1 页响应携带 filters（排序/类型/地区/年份/状态五组），进入分类后筛选面板即时出现（需支持「分类筛选动态更新」的新版本体；旧版本体可正常浏览播放，仅无动态面板）。catvod-open 生态源，播放走 getProxy 本地代理通道（m3u8 现签防 403 / 短剧 ClearKey 直出或流式代理解密）。1.2.13：新增「五子棋宝典」WEB 源——纯前端五子棋先手必胜修炼页：程序自动生成「必胜套娃」题目（保证黑棋存在连续冲四杀法链），你执黑每步必须做冲四，白棋被迫唯一应手；走错当场拦下（会算断链与白棋反杀）。含逐步示范、常驻提示、显示冲四点教学模式、落子动画与 PC 悬停预览，手机/PC/深色自适应，无外部依赖双击即玩。1.2.12：配置助手内置接口清单新增「嗷呜」jar 线路（https://9763.kstore.vip/aowu.json）；摸鱼/唐三/嗷呜三条 jar 线路在 1.1.6 + JAR 插件 1.1.0 真机通过（home/detail/play 或加固 payload 启动，具体见本体 v1.1.6 档案）。1.2.11：新增「配置助手」WEB 源——壳内接口配置（profile）可视化一键管理：列出当前配置（启用状态 / 猫源或接口标签 / 上次刷新时间），支持「应用并刷新」「刷新」「删除」；内置 9 条常用在线猫源/接口清单（摸鱼/唐三/嗷呜/牛二/豆儿/潇洒/Y佬/L佬/潇洒开源）一键添加并应用，也可手动填地址；URL 凭据显示打码。依赖本体新增的 ds.profiles 桥（旧版本体打开会提示升级）。1.2.10：独狼聚合源磁力推送放开——壳子装了「磁力播放」插件（fm.magnetReady / ds.env.magnet）时磁力集推壳子详情页整表播放（种子文件列表 / 边下边播），未装回落 fm.pan.play（IDM+）/剪贴板；夸克网盘恒复制链接。1.2.9：新增「独狼影视聚合」WEB 源——独播库/剧下饭/热播/TVB云播/pomo/喜马拉雅 6 站聚合的便携 WebHome 应用（页面自带搜索/详情/选集/听书播放）；配套本体 resolver 双契约（ep 对象 / URL 串入参、裸 URL 返回）后可在壳子详情页整表连播（独播库 HLS 与 TVB 线路真机验收）。pomo 为磁力，点集走下载器/剪贴板。1.2.8：百忙无果d3 详情页标题恒为「还没有收到任」根修——mgtv 改版后 HTML 选择器失效（.vt-txt 无匹配 → 标题抓空 → 兜底把页面模板文案 p:eq(0) 前 6 字当标题）；detail 改全 JSON 接口（episode/list + video/info）取值，不再依赖页面结构。1.2.7：央视频d3 代理播放提速——TS 段 base64 编码改走 qjs_ultra C 层 Uint8Array.toBase64（三级回退 toBase64→Buffer→纯 JS，逐字符一致），每段 370-520ms → 2-10ms，起播约省 1-2s（续播段数越多省得越多）；作为「源内重活先查宿主 C 能力」典型案例。1.2.6：新增 fm 桥自验探针——fm-selftest.html（打开自动跑 28 项 fm/ds API 自检表，结果打 console/logcat；group B 手点导航/播放类）+ gm-probe.web.json/.js（booster 语境 GM 包装层 8 项探针，与自验页同页合一）。配套本体 v0.9.9+ 的 fm 全量兼容（webhtv WebHome 对标：fm.vod/stat/ctrl/device/site/config/history/pan 降级/GM 包装层）。GM 探针源 api 为 Android 绝对路径 /storage/emulated/0/…（桌面端可按需手改）。",
       "tags": [
         "本地源",
         "应用"
