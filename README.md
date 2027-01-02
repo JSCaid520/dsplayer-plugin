@@ -56,8 +56,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | 验证码识别服务 | `captcha-bypass` | 1.1.3 | import（zip；binary 运行时服务；platforms=android，abis=arm64-v8a，minApp 1.0.6）**大体积走 GitHub Release 分发** | `captcha-bypass-1.1.3.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.3/captcha-bypass-1.1.3.zip)） |
 | 验证码识别服务（Windows） | `captcha-bypass-win` | 1.1.3 | import（zip；binary 运行时服务；platforms=win32，minApp 0.9.4）**大体积走 GitHub Release 分发** | `captcha-bypass-win-1.1.3.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.3/captcha-bypass-win-1.1.3.zip)） |
 
-| VPM 模块运行时 | `vpm-runtime` | 1.0.9 | apk（Android 应用插件；纯 Kotlin 单包双 ABI arm64+v7a 无 so；装 .vpm 模块（含 catvod 源）需先装运行时——原生 vpm/SDK/catvod 自本体拆出，装完自动续装暂存包；模块页沉浸式状态栏、桌面快捷方式直达模块页、各模块独立任务卡、模块卡片图标走运行时通道、启用表持久化；platforms=android，minApp 1.4.4） | `packages/vpm-runtime-1.0.9.apk` |
-| ~~VPM 模块运行时（1.0.8 回滚备用）~~ | `vpm-runtime-legacy` | 1.0.8 | apk（Android 应用插件；platforms=android）**已下架**（`delisted: true`——仅作回滚备用，不对外展示；原包原路径保留） | `packages/vpm-runtime-1.0.8.apk` |
+| ~~VPM 模块运行时~~ | `vpm-runtime` | 1.0.9 | apk（Android 应用插件；platforms=android，minApp 1.4.4）**已下架**（`delisted: true`——2027-01-01 VPM 运行时已内置回 Android 本体，不再需要独立运行时插件；条目与包保留不删，去标记可恢复上架） | `packages/vpm-runtime-1.0.9.apk` |
+| ~~VPM 模块运行时（1.0.8 回滚备用）~~ | `vpm-runtime-legacy` | 1.0.8 | apk（Android 应用插件；platforms=android）**已下架**（`delisted: true`——2027-01-01 运行时已内置回本体；原包原路径保留作回滚留档，不对外展示） | `packages/vpm-runtime-1.0.8.apk` |
 
 ### 资源（app · resource）
 
@@ -86,8 +86,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | NES 经典游戏合集 | `nes-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/nes/，285 款去重 ROM 按类型 11 目录，配 FCEmu/NES.emu/Lemuroid 游玩，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/nes-games-1.0.0.zip` |
 | J2ME 经典游戏合集 | `j2me-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/j2me/，18 款经典诺基亚时代游戏，配 J2ME Loader/JL-Mod 游玩，已剔非游戏工具、乱码名按 manifest 修复，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/j2me-games-1.0.0.zip` |
 
-| 海阔小程序 | `miniapp` | 1.0.6 | apk（Android 独立应用插件，**自带引擎**；159 API/60 栅格渲染/规则订阅/历史收藏；主题/皮肤/背景/本地化/Toast 与本体一致；自带 QJS so 免另装引擎；图片通道/文件选择/存储回落齐备；播放/音乐/下载/投屏经深链回 DsPlayer 本体；无桌面图标，由 DsPlayer 小程序标签页直接拉起；首启自动导入宿主迁移数据；platforms=android，minApp 1.4.4；Windows/iOS 随本体内置无需安装） | `packages/miniapp-1.0.6.apk` |
-| ~~海阔小程序（1.0.5 回滚备用）~~ | `miniapp-legacy` | 1.0.5 | apk（Android 独立应用插件；platforms=android）**已下架**（`delisted: true`——仅作回滚备用，不对外展示；原包原路径保留） | `packages/miniapp-1.0.5.apk` |
+| ~~海阔小程序~~ | `miniapp` | 1.0.6 | apk（Android 独立应用插件；platforms=android，minApp 1.4.4）**已下架**（`delisted: true`——2027-01-02 海阔小程序已恢复内置回 Android 本体，不再需要独立插件；条目与包保留不删，去标记可恢复上架） | `packages/miniapp-1.0.6.apk` |
+| ~~海阔小程序（1.0.5 回滚备用）~~ | `miniapp-legacy` | 1.0.5 | apk（Android 独立应用插件；platforms=android）**已下架**（`delisted: true`——2027-01-02 已恢复内置回本体；原包原路径保留作回滚留档，不对外展示） | `packages/miniapp-1.0.5.apk` |
 
 ### 应用（app）
 
